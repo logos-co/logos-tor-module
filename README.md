@@ -111,7 +111,8 @@ saved in `settings.json` in the instance directory.
 
 ## Managing it
 
-The Tor app (`tor_ui`) manages it; these calls are refused to every other caller. A
+The Tor app manages it through its backend, the core module `tor_ui_backend`; these calls
+are refused to every other caller, the app's view included. A
 `callers.json` in the instance directory, `{"modules": [...], "allowHost": true}`, admits
 more, for tests; `allowHost` also lets `logosctl call` make requests.
 

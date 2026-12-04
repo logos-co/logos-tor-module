@@ -3,7 +3,9 @@
 
 use serde::Deserialize;
 
-pub const APP: &str = "tor_ui";
+/// The Tor app's backend, which runs as a core module under this name. The app's view
+/// reaches Tor only through it.
+pub const APP: &str = "tor_ui_backend";
 
 /// The caller as the host reported it, mirrored so this file needs no SDK.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -54,6 +56,16 @@ mod tests {
         let c = Callers::default();
         assert!(c.admits(&m(APP)));
         for who in [m("zcash_node_module"), m(""), Caller::Host, Caller::Unknown, Caller::Other] {
+            assert!(!c.admits(&who), "{who:?}");
+        }
+    }
+
+    // The app's backend, not its view: the view has no business calling Tor directly.
+    #[test]
+    fn the_app_backend_not_its_view() {
+        let c = Callers::default();
+        assert!(c.admits(&m("tor_ui_backend")));
+        for who in [m("tor_ui"), m("tor_ui_backend_x"), m("tor_ui_backends")] {
             assert!(!c.admits(&who), "{who:?}");
         }
     }
